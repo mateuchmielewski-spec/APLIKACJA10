@@ -1,11 +1,11 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
 import type { PlantData } from '../types';
 
-const API_KEY = process.env.API_KEY;
+// Poprawiony sposób pobierania klucza API dla Vite
+const API_KEY = import.meta.env.VITE_API_KEY;
 
 if (!API_KEY) {
-  throw new Error("API_KEY environment variable not set");
+  throw new Error("API_KEY environment variable not set or invalid.");
 }
 
 const ai = new GoogleGenAI({ apiKey: API_KEY });
